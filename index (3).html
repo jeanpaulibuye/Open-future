@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d45">
+<meta name="description" content="OPEN FUTURE — Education, skills and opportunities for everyone.">
+<title>OPEN FUTURE</title>
+<style>
+:root{--navy:#102d45;--blue:#1b5875;--teal:#168b72;--mint:#e8f5f1;--bg:#f4f7fa;--ink:#172b3a;--muted:#647687;--line:#e3eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}.logo{width:42px;height:42px;background:white;color:var(--teal);border-radius:13px;display:grid;place-items:center;font-size:19px;font-weight:900}
+select,button{font:inherit}#lang{border:1px solid #527084;background:#173b54;color:#fff;border-radius:10px;padding:8px}
+.hero{padding:24px 2px 4px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#9fd8ca;font-weight:800}.hero h1{font-size:27px;line-height:1.15;margin:9px 0}.hero p{color:#d8e5ed;margin:0;line-height:1.5;font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 15px 94px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.search{display:flex;gap:8px;margin:16px 0}.search input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;font-size:14px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #142f4510}.tile .ico{width:38px;height:38px;display:grid;place-items:center;background:var(--mint);border-radius:12px;font-size:19px;margin-bottom:11px}.tile h3{font-size:14px;margin:0 0 5px}.tile p,.card p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.card{margin-bottom:10px}.tag{display:inline-block;background:#eaf3f8;color:var(--blue);font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;margin-bottom:8px}.card h3{font-size:15px;margin:0 0 6px}.action{border:0;border-radius:10px;padding:10px 13px;background:var(--teal);color:white;font-weight:700;font-size:12px;margin-top:12px}
+.primary{background:var(--teal);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%;margin-top:12px}.outline{background:white;color:var(--navy);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:700}
+.notice{background:#fff8e7;border:1px solid #f0dfb5;border-radius:13px;padding:12px;color:#6f5622;font-size:12px;line-height:1.45;margin:16px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+footer button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;padding:3px 7px}footer button b{font-size:19px}footer button.active{color:var(--teal);font-weight:800}
+.page{display:none}.page.active{display:block}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:600px){header{padding:24px max(24px,calc((100% - 720px)/2)) 30px}.hero h1{font-size:34px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">OF</div><span>OPEN FUTURE</span></div>
+ <select id="lang" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option></select></div>
+ <div class="hero"><div class="eyebrow" id="eyebrow">APPRENDRE • GRANDIR • RÉUSSIR</div><h1 id="heroTitle">Votre avenir commence ici.</h1><p id="heroText">Découvrez des formations, des bourses et des opportunités pour construire votre avenir.</p></div>
+</header>
+<main>
+ <div class="page active" id="home">
+  <div class="search"><input id="searchInput" placeholder="Rechercher une formation ou une opportunité…" aria-label="Search"></div>
+  <div class="section-head"><h2 id="exploreTitle">Explorer OPEN FUTURE</h2><span id="allLabel">Tout au même endroit</span></div>
+  <div class="grid" id="moduleGrid"></div>
+  <div class="section-head"><h2 id="featuredTitle">À découvrir</h2><span id="newLabel">Sélection</span></div>
+  <div id="featured"></div>
+  <div class="notice" id="notice">Version prototype : les offres affichées sont des exemples de démonstration. Vérifiez toujours les conditions auprès de l'organisme officiel avant de postuler.</div>
+ </div>
+ <div class="page" id="learning"><div class="section-head"><h2 id="learningTitle">Centre d'apprentissage</h2></div><div id="learningContent"></div></div>
+ <div class="page" id="opportunities"><div class="section-head"><h2 id="oppTitle">Opportunités</h2></div><div id="oppContent"></div></div>
+ <div class="page" id="profile"><div class="section-head"><h2 id="profileTitle">Mon espace</h2></div><div class="card"><span class="tag">PI NETWORK</span><h3 id="piTitle">Connexion Pi</h3><p id="piText">L'authentification Pi sera activée après l'enregistrement de l'application dans la Developer Portal et la configuration sécurisée du serveur.</p><button class="outline" id="piButton" type="button">Intégration à configurer</button></div><div class="card"><h3 id="privacyTitle">Respect de la vie privée</h3><p id="privacyText">Nous collecterons uniquement les données nécessaires. Ne partagez jamais de documents personnels dans cette version de démonstration.</p></div></div>
+</main>
+<footer>
+ <button class="active" data-page="home"><b>⌂</b><span id="navHome">Accueil</span></button>
+ <button data-page="learning"><b>▤</b><span id="navLearn">Apprendre</span></button>
+ <button data-page="opportunities"><b>◎</b><span id="navOpp">Opportunités</span></button>
+ <button data-page="profile"><b>♙</b><span id="navProfile">Mon espace</span></button>
+</footer>
+<script>
+const copy={
+fr:{eyebrow:"APPRENDRE • GRANDIR • RÉUSSIR",heroTitle:"Votre avenir commence ici.",heroText:"Découvrez des formations, des bourses et des opportunités pour construire votre avenir.",search:"Rechercher une formation ou une opportunité…",explore:"Explorer OPEN FUTURE",all:"Tout au même endroit",featured:"À découvrir",selection:"Sélection",notice:"Version prototype : les offres affichées sont des exemples de démonstration. Vérifiez toujours les conditions auprès de l'organisme officiel avant de postuler.",modules:[["▣","Formations gratuites","Apprenez à votre rythme."],["✦","Bourses d'études","Repérez des pistes de financement."],["⌘","Compétences numériques","Développez vos compétences."],["↗","Stages et emplois","Préparez votre parcours professionnel."],["◎","Organisations","Trouvez des structures d'accompagnement."],["☼","Assistant d'orientation","Identifiez vos prochaines étapes."]],cards:[["FORMATION","Bases de la recherche d'emploi","Apprenez à préparer un CV et à rechercher des offres."],["COMPÉTENCES","Initiation au numérique","Découvrez les compétences utiles dans le monde professionnel."],["BOURSES","Préparer une candidature","Comprenez les pièces et étapes généralement demandées."]],learning:"Centre d'apprentissage",opp:"Opportunités",profile:"Mon espace",piTitle:"Connexion Pi",piText:"L'authentification Pi sera activée après l'enregistrement de l'application dans la Developer Portal et la configuration sécurisée du serveur.",piButton:"Intégration à configurer",privacyTitle:"Respect de la vie privée",privacyText:"Nous collecterons uniquement les données nécessaires. Ne partagez jamais de documents personnels dans cette version de démonstration.",navHome:"Accueil",navLearn:"Apprendre",navOpp:"Opportunités",navProfile:"Mon espace",empty:"Les contenus vérifiés seront ajoutés lors de la prochaine phase."},
+en:{eyebrow:"LEARN • GROW • SUCCEED",heroTitle:"Your future starts here.",heroText:"Discover learning, scholarships and opportunities to build your future.",search:"Search for learning or opportunities…",explore:"Explore OPEN FUTURE",all:"Everything in one place",featured:"Discover",selection:"Featured",notice:"Prototype version: displayed listings are demonstration examples. Always verify requirements with the official organization before applying.",modules:[["▣","Free learning","Learn at your own pace."],["✦","Scholarships","Explore funding opportunities."],["⌘","Digital skills","Build practical skills."],["↗","Jobs and internships","Prepare your career journey."],["◎","Organizations","Find support organizations."],["☼","Guidance assistant","Identify your next steps."]],cards:[["LEARNING","Job search essentials","Learn how to prepare a CV and search for vacancies."],["SKILLS","Digital skills introduction","Explore skills useful in the workplace."],["SCHOLARSHIPS","Prepare an application","Understand common application steps and documents."]],learning:"Learning Center",opp:"Opportunities",profile:"My space",piTitle:"Pi sign-in",piText:"Pi authentication will be enabled after registering the app in the Developer Portal and securely configuring the backend.",piButton:"Integration to be configured",privacyTitle:"Privacy protection",privacyText:"We will collect only necessary data. Never share personal documents in this demo version.",navHome:"Home",navLearn:"Learn",navOpp:"Opportunities",navProfile:"My space",empty:"Verified content will be added in the next phase."}
+};
+let lang="fr";
+function render(){
+ const t=copy[lang];document.documentElement.lang=lang;
+ const ids={eyebrow:"eyebrow",heroTitle:"heroTitle",heroText:"heroText",explore:"exploreTitle",all:"allLabel",featured:"featuredTitle",selection:"newLabel",notice:"notice",learning:"learningTitle",opp:"oppTitle",profile:"profileTitle",piTitle:"piTitle",piText:"piText",piButton:"piButton",privacyTitle:"privacyTitle",privacyText:"privacyText",navHome:"navHome",navLearn:"navLearn",navOpp:"navOpp",navProfile:"navProfile"};
+ Object.keys(ids).forEach(k=>document.getElementById(ids[k]).textContent=t[k]);
+ document.getElementById("searchInput").placeholder=t.search;
+ document.getElementById("moduleGrid").innerHTML=t.modules.map((m,i)=>`<div class="tile"><div class="ico">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join("");
+ document.getElementById("featured").innerHTML=t.cards.map(c=>`<div class="card"><span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("");
+ document.getElementById("learningContent").innerHTML=`<div class="card"><p>${t.empty}</p></div>`;
+ document.getElementById("oppContent").innerHTML=`<div class="card"><p>${t.empty}</p></div>`;
+}
+document.getElementById("lang").addEventListener("change",e=>{lang=e.target.value;render()});
+document.querySelectorAll("footer button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("footer button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active")}));
+render();
+</script>
+</body></html>
